@@ -2,7 +2,7 @@
 
 int main() {
     int r1, c1, r2, c2;
-    int a[10][10], b[10][10], prod[10][10];
+    int a[10][10], b[10][10], sum[10][10], prod[10][10];
 
     printf("Enter rows and columns for Matrix A: ");
     scanf("%d %d", &r1, &c1);
@@ -10,13 +10,6 @@ int main() {
     printf("Enter rows and columns for Matrix B: ");
     scanf("%d %d", &r2, &c2);
 
-    // Check compatibility condition
-    if (c1 != r2) {
-        printf("Error: Columns of Matrix A must equal rows of Matrix B.\n");
-        return 1;
-    }
-
-    // Input Matrix A
     printf("Enter elements of Matrix A:\n");
     for (int i = 0; i < r1; i++) {
         for (int j = 0; j < c1; j++) {
@@ -24,7 +17,6 @@ int main() {
         }
     }
 
-    // Input Matrix B
     printf("Enter elements of Matrix B:\n");
     for (int i = 0; i < r2; i++) {
         for (int j = 0; j < c2; j++) {
@@ -32,23 +24,41 @@ int main() {
         }
     }
 
-    // Multiply matrices using 3 nested loops
-    for (int i = 0; i < r1; i++) {
-        for (int j = 0; j < c2; j++) {
-            prod[i][j] = 0; // Initialize cell before accumulating sum
-            for (int k = 0; k < c1; k++) {
-                prod[i][j] += a[i][k] * b[k][j];
+    if (r1 == r2 && c1 == c2) {
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c1; j++) {
+                sum[i][j] = a[i][j] + b[i][j];
             }
         }
+        printf("\nSum of the two matrices:\n");
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c1; j++) {
+                printf("%d\t", sum[i][j]);
+            }
+            printf("\n");
+        }
+    } else {
+        printf("\nAddition not possible: Matrices must have the same dimensions.\n");
     }
 
-    // Display result
-    printf("\nProduct of the two matrices:\n");
-    for (int i = 0; i < r1; i++) {
-        for (int j = 0; j < c2; j++) {
-            printf("%d\t", prod[i][j]);
+    if (c1 == r2) {
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c2; j++) {
+                prod[i][j] = 0;
+                for (int k = 0; k < c1; k++) {
+                    prod[i][j] += a[i][k] * b[k][j];
+                }
+            }
         }
-        printf("\n");
+        printf("\nProduct of the two matrices:\n");
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c2; j++) {
+                printf("%d\t", prod[i][j]);
+            }
+            printf("\n");
+        }
+    } else {
+        printf("\nMultiplication not possible: Columns of Matrix A must equal rows of Matrix B.\n");
     }
 
     return 0;
